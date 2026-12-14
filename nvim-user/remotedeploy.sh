@@ -58,5 +58,10 @@ while IFS= read -r FILE || [ -n "$FILE" ]; do
 
 done < "$FILELIST"
 
+DEST="${DOWNLOAD_DIR}deploy.sh"
+URL="${BASEURL}deploy.sh"
+curl -fsSL "$URL" -o "$DEST"
+chmod +x "${DEST}"
+
 echo "Download complete."
 

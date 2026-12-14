@@ -1,0 +1,17 @@
+#!/bin/sh
+# script is sourced, careful to reinstate not quitting on error
+set -e
+export PS1="\[\e[1;32m\]\u@\h \[\e[1;34m\]\w \[\$([ \$? != 0 ] && echo -e '\e[31m')\]\\$\[\e[0m\] "
+
+pathmunge () {
+	if ! echo "$PATH" | /bin/grep -Eq "(^|:)$1($|:)" ; then
+		if [ "$2" = "after" ] ; then
+			PATH="$PATH:$1"
+		else
+			PATH="$1:$PATH"
+		fi
+	fi
+}
+
+pathmunge "${HOME}/.local/bin"
+set +e
